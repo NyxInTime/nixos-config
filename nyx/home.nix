@@ -103,36 +103,10 @@
 
   programs.umbriel = {
     enable = true;
-    settings = {
-      general.autostart = [ "noctalia" ];
-      layout.gap = 5;
-      input.keyboard.layout = "us";
-      keybinds = {
-        "Mod+Return" = "spawn:kitty";
-        "Mod+Q" = "window-close";
-        "Mod" = "spawn:noctalia msg panel-toggle launcher";
-        "Mod+WheelUp" = "window-focus-left";
-        "Mod+WheelDown" = "window-focus-right";
-        "Mod+Shift+WheelUp" = "window-focus-or-workspace-up";
-        "Mod+Shift+WheelDown" = "window-focus-or-workspace-down";
-        "Mod+F" = "window-cycle-width";
-        "Mod+MouseForward" = "spawn:firefox";
-        "Mod+MouseBack" = "spawn:kitty";
-        "Mod+Print" = "spawn:noctalia msg screenshot-region";
-      };
-      layout = {
-        mode = "scrolling";
-        width_presets = [
-          0.333
-          0.5
-          0.667
-          0.9
-          1
-        ];
-      };
-
-    };
   };
+
+  home.file.".config/umbriel/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink /home/nyx/.config/dotfiles/umbriel/config.toml;
 
   programs.noctalia = {
     enable = true;
