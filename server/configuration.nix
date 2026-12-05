@@ -18,7 +18,6 @@ in
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./git-server.nix
-    ./docker-compose.nix
     ./lan.nix
   ];
 
@@ -188,16 +187,8 @@ in
     };
   };
 
-  services.navidrome = {
+  services.aurral = {
     enable = true;
-    openFirewall = true;
-    settings = {
-      MusicFolder = "/var/Music/";
-    };
-  };
-
-  systemd.services.navidrome.serviceConfig = {
-    ReadOnlyPaths = [ "/var/Music/" ];
   };
 
   # 1. Enable the service and the firewall
