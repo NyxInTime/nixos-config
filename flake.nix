@@ -31,7 +31,7 @@
   inputs = {
     aagl.url = "github:ezKEa/aagl-gtk-on-nix";
     aagl.inputs.nixpkgs.follows = "nixpkgs";
-    nixpkgs.url = "nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -59,7 +59,10 @@
     sizeof.url = "github:NyxInTime/sizeof";
     maven-init.url = "github:NyxInTime/maven-init";
 
-    amane.url = "github:NyxInTime/amane";
+    amane = {
+      url = "github:NyxInTime/amane";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     eight-D.url = "github:NyxInTime/8DMusic_flake";
     luciole.url = "github:noctalia-dev/luciole";
 
