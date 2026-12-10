@@ -32,6 +32,7 @@
         email = "nyx@nicintime.ca";
       };
       init.defaultBranch = "main";
+      init.defaultObjectFormat = "sha256";
       pull.rebase = false;
       push.autoSetupRemote = true;
       push.followTags = true;
