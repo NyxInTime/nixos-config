@@ -27,38 +27,38 @@
         credentialsFile = "${config.sops.secrets.cloudflared-creds.path}";
         # NOTE after new ingress route made, dns record still needs to be made.
         # to do this, use command: cloudflared tunnel route dns <tunnel id or name> <hostname>
-        # ex: cloudflared tunnel route dns server1 ssh.nicintime.ca
+        # ex: cloudflared tunnel route dns server1 ssh.nyxintime.ca
         ingress = {
-          "ssh.nicintime.ca" = "ssh://localhost:22";
-          "nicintime.ca" = {
+          "ssh.nyxintime.ca" = "ssh://localhost:22";
+          "nyxintime.ca" = {
             originRequest = {
               noTLSVerify = true;
-              httpHostHeader = "nicintime.ca";
+              httpHostHeader = "nyxintime.ca";
             };
             service = "http://127.0.0.1:8080";
           };
-          "clone.nicintime.ca" = {
+          "clone.nyxintime.ca" = {
             originRequest = {
               noTLSVerify = true;
-              httpHostHeader = "clone.nicintime.ca";
+              httpHostHeader = "clone.nyxintime.ca";
             };
             service = "http://127.0.0.1:8080";
           };
-          "upload.nicintime.ca" = {
+          "upload.nyxintime.ca" = {
             originRequest = {
               noTLSVerify = true;
-              httpHostHeader = "upload.nicintime.ca";
+              httpHostHeader = "upload.nyxintime.ca";
             };
             service = "http://127.0.0.1:8000";
           };
-          "navi.nicintime.ca" = "http://localhost:4533";
-          "git.nicintime.ca" = {
+          "navi.nyxintime.ca" = "http://localhost:4533";
+          "git.nyxintime.ca" = {
             originRequest = {
-              httpHostHeader = "git.nicintime.ca";
+              httpHostHeader = "git.nyxintime.ca";
             };
             service = "http://localhost:3001";
           };
-          "push.nicintime.ca" = {
+          "push.nyxintime.ca" = {
             service = "ssh://localhost:2222";
           };
 
@@ -66,5 +66,6 @@
         default = "http_status:404";
       };
     };
+
   };
 }

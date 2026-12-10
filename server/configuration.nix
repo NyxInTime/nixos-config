@@ -54,7 +54,7 @@ in
   services.nginx = {
 
     enable = true;
-    virtualHosts."nicintime.ca" = {
+    virtualHosts."nyxintime.ca" = {
       listen = [
         {
           addr = "127.0.0.1";
@@ -84,7 +84,7 @@ in
 
       };
     };
-    virtualHosts."clone.nicintime.ca" = {
+    virtualHosts."clone.nyxintime.ca" = {
       listen = [
         {
           addr = "127.0.0.1";
@@ -144,7 +144,7 @@ in
 
     nginx = {
       location = "/cgit";
-      virtualHost = "nicintime.ca";
+      virtualHost = "nyxintime.ca";
     };
     settings = {
       css = "/custom-cgit.css";
@@ -163,7 +163,7 @@ in
     lfs.enable = true;
     settings = {
       server = {
-        DOMAIN = "git.nicintime.ca";
+        DOMAIN = "git.nyxintime.ca";
         # You need to specify this to remove the port from URLs in the web UI.
         ROOT_URL = "https://${srv.DOMAIN}/";
         HTTP_PORT = 3000;
@@ -172,7 +172,7 @@ in
         START_SSH_SERVER = true;
         SSH_PORT = 22;
         SSH_LISTEN_PORT = 2222;
-        SSH_DOMAIN = "push.nicintime.ca";
+        SSH_DOMAIN = "push.nyxintime.ca";
         LANDING_PAGE = "explore";
       };
       # You can temporarily allow registration to create an admin user.
@@ -189,6 +189,8 @@ in
 
   services.aurral = {
     enable = true;
+    openFirewall = true;
+    port = 3031;
   };
 
   # 1. Enable the service and the firewall
