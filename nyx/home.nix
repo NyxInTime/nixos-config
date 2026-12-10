@@ -29,7 +29,7 @@
     settings = {
       user = {
         name = "NyxInTime";
-        email = "nyx@nicintime.ca";
+        email = "nyx@nyxintime.ca";
       };
       init.defaultBranch = "main";
       init.defaultObjectFormat = "sha256";
@@ -52,7 +52,7 @@
     shellAliases = {
       rebuild = "sudo nixos-rebuild switch --flake /home/nyx/.config/nixos/";
       update = "sudo nix flake update --flake /home/nyx/.config/nixos/";
-      ssh-nyx = "ssh nyx@ssh.nicintime.ca";
+      ssh-nyx = "ssh nyx@ssh.nyxintime.ca";
       ssh-testing = "ssh testing@ssh2.nicintime.ca";
       hypr = "start-hyprland";
       dawson-vpn = "sudo openfortivpn -c ~/.config/nixos/vpn-config.txt --saml-login";
@@ -91,6 +91,10 @@
     settings = {
 
       "Host *.nicintime.ca" = {
+        ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
+        AddressFamily = "inet";
+      };
+      "Host *.nyxintime.ca" = {
         ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
         AddressFamily = "inet";
       };
