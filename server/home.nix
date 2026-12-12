@@ -22,6 +22,7 @@
         email = "nyx@nicintime.ca";
       };
       init.defaultBranch = "main";
+      init.defaultObjectFormat = "sha256";
       pull.rebase = true;
       push.autoSetupRemote = true;
     };
@@ -48,6 +49,10 @@
     settings = {
 
       "Host *.nicintime.ca" = {
+        ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
+        AddressFamily = "inet";
+      };
+      "Host *.nyxintime.ca" = {
         ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
         AddressFamily = "inet";
       };
